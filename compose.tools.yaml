@@ -34,7 +34,7 @@ services:
   grype:
     <<: *tool
     network_mode: bridge
-    image: anchore/grype:v0.121.3@sha256:13113eeceab017260370cf540e1d25442c59665fd07d1b09b66d63bb0c282887
+    image: anchore/grype:v0.122.1@sha256:661583704a253c0448ed63998b5ea2cd9d5a76ee71eedc4aed439b8ce3e93a1c
     user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
     tmpfs: ["/tmp:size=6g,mode=1777"]
     environment:
@@ -48,4 +48,4 @@ services:
   # Never run here: CI copies the plugin out of this image, so Dependabot and make lint cover its pin.
   scout-cli:
     <<: *tool
-    image: docker/scout-cli:1.29.0@sha256:5c117dd8f4a9a7b623b23a3983b3cd60ddf6c689349f96f03dee21dca8ec9cf9
+    image: docker/scout-cli:1.30.0@sha256:01f7e63d8ee0668b2c19f09920d7e7eff8d3e507ca931df2b8c00ae19b71d588
