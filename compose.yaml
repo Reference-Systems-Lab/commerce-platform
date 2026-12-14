@@ -84,7 +84,7 @@ services:
   # from a secret file so it never appears on a command line.
   valkey:
     <<: *hardened
-    image: dhi.io/valkey:9.1.4@sha256:08d95fa899d98960fe4af44d3d94a176f3efaa03427572a2ff2865348d65e01b
+    image: dhi.io/valkey:9.2.2@sha256:849f21b75b82660dc9a2612ef012e89beef4b80893b5599d25f27e2fee2c1d6b
     user: "65532:65532"
     command: ["valkey-server", "/run/secrets/valkey_config"]
     environment:
