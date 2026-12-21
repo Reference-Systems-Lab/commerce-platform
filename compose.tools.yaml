@@ -17,11 +17,11 @@ x-tool: &tool
 services:
   shellcheck:
     <<: *tool
-    image: koalaman/shellcheck:v0.11.0@sha256:61862eba1fcf09a484ebcc6feea46f1782532571a34ed51fedf90dd25f925a8d
+    image: koalaman/shellcheck:v0.12.0@sha256:58f379f5dc85dd049c9795f66706745f7cf9c8638f5149f4a5b87c0d42de4149
 
   hadolint:
     <<: *tool
-    image: hadolint/hadolint:v2.15.1@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d
+    image: hadolint/hadolint:v2.16.1@sha256:e34c5043282e5d76212d5aff8e0cf002fb9348d6ccf19bd487b4a4675a16ff6d
     entrypoint: ["/bin/hadolint"]
 
   # Reads the merged Compose model on stdin (make lint checks what each application's fragment adds).
@@ -34,7 +34,7 @@ services:
   grype:
     <<: *tool
     network_mode: bridge
-    image: anchore/grype:v0.121.3@sha256:13113eeceab017260370cf540e1d25442c59665fd07d1b09b66d63bb0c282887
+    image: anchore/grype:v0.122.1@sha256:661583704a253c0448ed63998b5ea2cd9d5a76ee71eedc4aed439b8ce3e93a1c
     user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
     tmpfs: ["/tmp:size=6g,mode=1777"]
     environment:
@@ -48,4 +48,4 @@ services:
   # Never run here: CI copies the plugin out of this image, so Dependabot and make lint cover its pin.
   scout-cli:
     <<: *tool
-    image: docker/scout-cli:1.29.0@sha256:5c117dd8f4a9a7b623b23a3983b3cd60ddf6c689349f96f03dee21dca8ec9cf9
+    image: docker/scout-cli:1.30.0@sha256:01f7e63d8ee0668b2c19f09920d7e7eff8d3e507ca931df2b8c00ae19b71d588
