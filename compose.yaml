@@ -84,7 +84,7 @@ services:
   # from a secret file so it never appears on a command line.
   valkey:
     <<: *hardened
-    image: dhi.io/valkey:9.1.4@sha256:08d95fa899d98960fe4af44d3d94a176f3efaa03427572a2ff2865348d65e01b
+    image: dhi.io/valkey:9.2.2@sha256:b42b2cd40646a9a5f8cde5a3160c4c35ddd8782fb936b1cbdbc2e1435da03ecb
     user: "65532:65532"
     command: ["valkey-server", "/run/secrets/valkey_config"]
     environment:
@@ -104,7 +104,7 @@ services:
 
   rabbitmq:
     <<: *hardened
-    image: rabbitmq:4.4.0-management@sha256:753099a19b577c322117f793f864b3129cbba96d40317221a69d73976e3c843c
+    image: rabbitmq:4.4.1-management@sha256:73dca939cbad888a3111f3db20800f1d30d6c66cae55339423bbfa4e7a425fb7
     user: "999:999"
     hostname: rabbitmq # RabbitMQ keys its data directory by node name, so it must not change
     environment:
